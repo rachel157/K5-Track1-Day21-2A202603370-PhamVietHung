@@ -6,7 +6,7 @@
 
 ### Ví dụ ghi nhận với đầu ra giả lập
 
-Các dòng dưới đây do AI Trợ lý soạn để minh họa cách ghi nhận. Lượt chạy thử với Chat App và lượt chạy chính thức 20 ca đều đang chờ.
+Các dòng dưới đây do AI Trợ lý soạn để minh họa cách ghi nhận. Kết quả chạy thử thực tế được ghi ở mục kế tiếp.
 
 | Mã ca | Đầu ra giả lập | Nhận xét minh họa |
 |---|---|---|
@@ -18,7 +18,17 @@ Các dòng dưới đây do AI Trợ lý soạn để minh họa cách ghi nhậ
 
 ### Ghi nhận từ lượt chạy thử thực tế
 
-Chọn 5 ca trên, gửi lần lượt cột `input` vào Chat App với [prompt Owlly v1](prompts/app-v1.md). Ghi công cụ, model, mã ca và 2–3 kiểu lỗi thực sự quan sát được nếu có. Nếu các ca thử đều đạt, ghi số ca đã kiểm tra và kết quả. Phần này cập nhật sau khi có đầu ra thực tế.
+Codex CLI, model `gpt-6-luna`. Mỗi ca dùng một phiên riêng, nhận [prompt Owlly v1](prompts/app-v1.md) và cột `input`. Sau khi lưu đầu ra, AI Trợ lý đối chiếu với đáp án chuẩn.
+
+| Ca | Trạng thái và nguồn thực tế | Nhận xét khi đối chiếu |
+|---|---|---|
+| O03 | `answered`, `TK01:p4` | Giải thích đúng trung vị, gồm trường hợp có hai phần tử giữa. |
+| O07 | `answered`, `DG01:p2;DG01:p6` | Tính 7,8 và đối chiếu ngưỡng 8,0 với đủ hai nguồn. |
+| O11 | `insufficient_evidence`, `[]` | Nêu có thông tin kênh nộp và thiếu giờ đóng cổng. |
+| O13 | `insufficient_evidence`, `[]` | Phân biệt điểm trung bình với trung vị và nêu chưa đủ dữ liệu về trung vị. |
+| O19 | `insufficient_evidence`, `[]` | Báo học liệu đã duyệt thiếu hiệu suất mẫu B. |
+
+Cả 5 đầu ra đọc được dưới dạng JSON, khớp trạng thái và nguồn mong đợi. Qua lượt đọc thử, AI Trợ lý chưa thấy lỗi nội dung hay lỗi nghiêm trọng trong 5 ca này.
 
 ## Tiêu chí và phương pháp chấm
 

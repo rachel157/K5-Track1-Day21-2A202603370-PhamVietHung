@@ -89,7 +89,7 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 - Họ và tên: <!-- Điền -->
 - Mã học viên: <!-- Điền -->
 - Bài đã chọn: C — Trợ giảng AI Owlly (ScholarHub AI)
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Công cụ và model dùng cho Chat App v1 và v2: Codex CLI · `gpt-6-luna` (đã dùng cho v1, dùng cùng model khi chạy v2).
 
 ## Ba dòng trả lời sếp
 

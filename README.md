@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
+- Họ và tên: Pham Viet Hung
+- Mã học viên: 2A202603370
 - Bài đã chọn: C — Trợ giảng AI Owlly (ScholarHub AI)
 - Công cụ và model dùng cho Chat App v1 và v2: Codex CLI · `gpt-6-luna` (đã dùng cho v1, dùng cùng model khi chạy v2).
 
 ## Ba dòng trả lời sếp
 
 - Kết quả v1: 20/20 ca đạt, 0 ca có lỗi nghiêm trọng theo lượt rà AI. Điểm nội dung của học viên khớp Giám khảo ở 8/8 ca đối chiếu.
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v2: 20/20 ca đạt sau đối chiếu điểm với rubric, 0 ca có lỗi nghiêm trọng qua lượt rà AI. [Bảng điểm v2](ket-qua/v2.csv)
+- Quyết định: **Ship** trong phạm vi bài lab. V2 đạt ngưỡng, không có ca thụt lùi ở nhóm nặng và bỏ được chi tiết chờ duyệt ở O18. [So sánh và quyết định](ngay-21/5-decision.md)

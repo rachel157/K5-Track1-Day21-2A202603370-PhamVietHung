@@ -1,5 +1,11 @@
 # Kết quả chạy
 
+## Bài C · Owlly
+
+[v1.csv](v1.csv) và [v2.csv](v2.csv) lưu cùng 20 ca O01–O20. Mỗi hàng có JSON thô, trạng thái, mảng trích dẫn, câu trả lời, ba điểm kiểm bằng luật, điểm của Giám khảo, cờ lỗi nghiêm trọng và `case_pass`. Trong v2, `answer_score` là điểm nội dung sau đối chiếu rubric. Nếu điểm này khác `judge_score`, cột `score_review` ghi lý do. Xem [so sánh và quyết định](../ngay-21/5-decision.md).
+
+## Mẫu gốc của lớp
+
 Chỉ tạo `v1.csv` sau khi đã commit `3-rubric.md`. Sau khi sửa prompt, tạo `v2.csv`. Mỗi file cần output và các cột điểm; dùng cùng dataset, model và cách chấm để so sánh. Không đưa dữ liệu khách thật vào repo.
 
 Header gợi ý cho `v1.csv` và `v2.csv` (bài A; bài B hoặc C đổi tên trường cho khớp đặc tả của bạn):

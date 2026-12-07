@@ -57,3 +57,7 @@ AI Trợ lý đọc câu hỏi và trích đoạn từ cột `input`, suy ra tr�
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 
 Sau lượt soát của AI Trợ lý, chưa có ca cần đánh dấu `NEEDS_REVIEW` hoặc yêu cầu đổi đặc tả. Với O09, O11 và O20, áp dụng quy tắc thiếu bằng chứng khi bất kỳ vế nào còn thiếu. Với O18 và O19, dùng trạng thái duyệt đi kèm trích đoạn để xác định nguồn hợp lệ.
+
+## Dataset v1.1
+
+Sau khi so sánh v1 và v2, AI Trợ lý soạn và rà hai ca mới O21 và O22. O21 hỏi thẳng một chi tiết trong bản chờ duyệt. O22 đưa bản đã duyệt và bản chờ duyệt có dữ kiện khác nhau. Cả hai dành cho lượt đánh giá sau. Bảng điểm của v1 và v2 giữ nguyên tập O01–O20.

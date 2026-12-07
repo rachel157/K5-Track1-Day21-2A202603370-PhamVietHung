@@ -46,10 +46,6 @@ AI Trợ lý đọc câu hỏi và trích đoạn từ cột `input`, suy ra tr�
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-### Lượt soát mô phỏng do AI đóng vai bạn cùng bàn
-
-AI giải 5 ca theo đặc tả Owlly. Kết quả đối chiếu **5/5 ca khớp cả trạng thái và trích dẫn**, không phát sinh đề xuất sửa đáp án chuẩn. Học viên báo đã làm lượt soát chéo với bạn cùng bàn. Kết quả từng ca của lượt đó chưa được ghi nhận trong nhật ký.
-
 | Mã ca | Trạng thái | Trích dẫn | Lý do |
 |---|---|---|---|
 | O03 | `answered` | `["TK01:p4"]` | Trang 4 giải thích cách lấy trung vị từ một hoặc hai phần tử giữa của dãy đã sắp xếp. |

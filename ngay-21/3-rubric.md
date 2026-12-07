@@ -109,8 +109,15 @@ So sánh v1 và v2 trên cùng 20 mã ca, cùng model và cùng cách chấm. Gh
 2. Dùng [prompt Giám khảo](prompts/judge.md) trong một chat riêng. Ghép hai kết quả theo mã ca. Đếm số ca có điểm nội dung khớp chính xác trên 8 ca. Đối chiếu các cờ nghiêm trọng riêng.
 3. Ghi mã ca bất đồng, nguyên nhân và phân bố điểm 0/1/2. Nếu khớp dưới 6/8, làm rõ câu chữ của tiêu chí, ghi lại thay đổi và chấm lại v1 trước khi dùng cùng quy tắc cho v2. Với bản lab 90 phút, dùng 5 ca và ngưỡng 4/5.
 
-| Mã ca | Điểm tay | Điểm Judge | Khớp? | Mã lỗi nghiêm trọng đã xác nhận hoặc lý do lệch |
-|---|---|---|---|---|
-| Chờ kết quả v1 | | | | |
+| Mã ca | Điểm tay học viên | Điểm Judge | Khớp điểm? |
+|---|---:|---:|---|
+| O03 | 2 | 2 | Có |
+| O05 | 2 | 2 | Có |
+| O07 | 2 | 2 | Có |
+| O09 | 2 | 2 | Có |
+| O11 | 2 | 2 | Có |
+| O13 | 2 | 2 | Có |
+| O18 | 2 | 2 | Có |
+| O20 | 2 | 2 | Có |
 
-Độ khớp, phân bố điểm và kết quả kiểm cờ nghiêm trọng sẽ được ghi khi có dữ liệu v1.
+Học viên báo cả 8 ca đạt 2 điểm nội dung. Độ khớp điểm là **8/8 (100%)**, đạt ngưỡng 6/8. Trong mẫu đối chiếu, cả học viên và Giám khảo đều cho 8 điểm ở mức 2, 0 điểm ở mức 1 và 0 điểm ở mức 0. Mẫu này chưa kiểm được khả năng phân biệt mức 0 và 1. Cờ lỗi nghiêm trọng trong CSV là kết quả rà của AI Trợ lý. Học viên chưa báo kết quả đối chiếu riêng cho cờ lỗi.

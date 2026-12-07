@@ -1,6 +1,6 @@
 # 4 · Kết quả v1 và phân tích lỗi
 
-Chạy [prompt Owlly v1](prompts/app-v1.md) với Codex CLI, model `gpt-6-luna`, trên cả 20 ca. Mỗi phiên Chat App chỉ nhận prompt và đầu vào của một ca. [Kết quả v1](../ket-qua/v1.csv) lưu nguyên JSON, các điểm bằng luật, điểm từ phiên Giám khảo riêng và cờ lỗi do AI Trợ lý rà lại. Các điểm nội dung và lỗi nghiêm trọng còn chờ học viên xác nhận theo bước kiểm Giám khảo.
+Chạy [prompt Owlly v1](prompts/app-v1.md) với Codex CLI, model `gpt-6-luna`, trên cả 20 ca. Mỗi phiên Chat App chỉ nhận prompt và đầu vào của một ca. [Kết quả v1](../ket-qua/v1.csv) lưu nguyên JSON, các điểm bằng luật, điểm từ phiên Giám khảo riêng và cờ lỗi do AI Trợ lý rà lại. Học viên đã đối chiếu điểm nội dung trên mẫu 8 ca.
 
 ## Kết quả theo tiêu chí và nhóm tình huống
 
@@ -40,4 +40,4 @@ Lượt chạy chưa ghi nhận ca trượt. Ba tình huống sau cho thấy pro
 
 Phép kiểm JSON, trạng thái và nguồn được đối chiếu lại trên toàn bộ CSV. AI Trợ lý đã đọc lại 20 phản hồi và rà riêng các trường hợp có học liệu chờ duyệt. Điểm Giám khảo phân bố **0 điểm: 0 ca, 1 điểm: 0 ca, 2 điểm: 20 ca**. Lượt này chưa cho thấy Giám khảo có phân biệt được ba mức điểm khi đầu ra có lỗi.
 
-Độ khớp với điểm học viên: **chờ 8 ca chấm tay độc lập**. Có thể dùng O03, O05, O07, O09, O11, O13, O18 và O20 để phủ 5 nhóm. Khi tự chấm, xem câu hỏi, học liệu và đầu ra của Owlly trước khi xem cột `judge_score`.
+Học viên báo **2/2 điểm** cho mỗi ca O03, O05, O07, O09, O11, O13, O18 và O20. Điểm khớp Giám khảo **8/8 ca (100%)**, đạt ngưỡng 6/8. Kết quả đối chiếu này áp dụng cho điểm nội dung. [Bảng đối chiếu từng ca](3-rubric.md#kiểm-tra-judge).

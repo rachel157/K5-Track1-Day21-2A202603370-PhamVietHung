@@ -93,6 +93,6 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: 20/20 ca đạt, 0 ca có lỗi nghiêm trọng theo lượt chấm AI. Đang chờ đối chiếu 8 ca chấm tay.
+- Kết quả v1: 20/20 ca đạt, 0 ca có lỗi nghiêm trọng theo lượt rà AI. Điểm nội dung của học viên khớp Giám khảo ở 8/8 ca đối chiếu.
 - Kết quả v2: <!-- Điền sau khi chạy -->
 - Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->

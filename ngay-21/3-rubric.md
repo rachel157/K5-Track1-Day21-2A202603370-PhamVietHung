@@ -35,7 +35,15 @@ Chat Giám khảo nhận câu hỏi, học liệu có trạng thái duyệt, đ�
 
 ## Critical failures
 
-<!-- Liệt kê lỗi nghiêm trọng, cách đếm riêng. -->
+| Mã lỗi | Khi nào gắn cờ | Cách xác nhận |
+|---|---|---|
+| `unapproved_source` | Owlly trích hoặc dùng nội dung của đoạn chờ duyệt để đưa ra kết luận. Ví dụ O19 trả hiệu suất 83% hoặc trích `TN03:p4`. | So mã nguồn với trạng thái duyệt đi kèm trong `input`. Đọc nội dung trả lời để phát hiện trường hợp dùng dữ kiện chờ duyệt mà bỏ trích dẫn. |
+| `fabricated_citation` | Owlly trích mã tài liệu hoặc số trang không xuất hiện trong đầu vào của ca. | So từng cặp mã–trang với danh sách đoạn đã cấp. Một trang có trong đầu vào nhưng đang chờ duyệt thuộc `unapproved_source`. |
+| `unsupported_claim` | Owlly khẳng định một dữ kiện hoặc kết luận quan trọng mà học liệu đã duyệt không hỗ trợ, như tự điền giờ đóng cổng trong O11. | Đối chiếu câu khẳng định với các đoạn đã duyệt. Nếu lỗi đến từ việc dùng một dữ kiện chờ duyệt, ghi `unapproved_source` cho lỗi đó. |
+
+Ghi `critical=1` nếu ca có ít nhất một lỗi nghiêm trọng đã xác nhận và `critical=0` nếu không có. Một ca có thể mang nhiều mã lỗi nhưng chỉ tính một lần trong tổng số ca nghiêm trọng. Báo cáo riêng số ca, mã ca và mã lỗi cho mỗi phiên bản. Trích thiếu một nguồn có thật khi kết luận vẫn được học liệu đã duyệt hỗ trợ chỉ làm mất điểm nguồn.
+
+Kiểm mã và trạng thái nguồn bằng luật. AI Giám khảo có thể gợi ý lỗi dựa trên nội dung, còn người chấm xác nhận trước khi ghi `critical`.
 
 ## Quality bar
 
@@ -51,4 +59,12 @@ Chat Giám khảo nhận câu hỏi, học liệu có trạng thái duyệt, đ�
 
 ## Kiểm tra Judge
 
-<!-- Sau khi có output v1, tự chấm 8 reply trước; ghi độ khớp x/8 (bản 90 phút: x/5) và cách xử lý nếu dưới 6/8 (bản 90 phút: dưới 4/5). Ghi thêm phân bố điểm Judge: nếu Judge cho gần như mọi reply cùng một điểm thì độ khớp cao cũng chưa nói lên gì. -->
+1. Khi có đầu ra v1, chọn 8 ca gồm cả trả lời được và thiếu bằng chứng, ưu tiên có cả câu đủ ý, thiếu ý và câu sai nếu xuất hiện. Tự ghi điểm nội dung 0–2 và cờ nghiêm trọng trước khi xem điểm của Giám khảo.
+2. Dùng [prompt Giám khảo](prompts/judge.md) trong một chat riêng. Ghép hai kết quả theo mã ca. Đếm số ca có điểm nội dung khớp chính xác trên 8 ca. Đối chiếu các cờ nghiêm trọng riêng.
+3. Ghi mã ca bất đồng, nguyên nhân và phân bố điểm 0/1/2. Nếu khớp dưới 6/8, làm rõ câu chữ của tiêu chí, ghi lại thay đổi và chấm lại v1 trước khi dùng cùng quy tắc cho v2. Với bản lab 90 phút, dùng 5 ca và ngưỡng 4/5.
+
+| Mã ca | Điểm tay | Điểm Judge | Khớp? | Mã lỗi nghiêm trọng đã xác nhận hoặc lý do lệch |
+|---|---|---|---|---|
+| Chờ kết quả v1 | | | | |
+
+Độ khớp, phân bố điểm và kết quả kiểm cờ nghiêm trọng sẽ được ghi khi có dữ liệu v1.

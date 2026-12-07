@@ -46,6 +46,8 @@ AI Trợ lý đọc câu hỏi và trích đoạn từ cột `input`, suy ra tr�
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
+Học viên xác nhận bạn cùng bàn đã tự giải và cung cấp bảng dưới đây. Cả **5/5 ca** khớp với đáp án chuẩn về trạng thái và tập trích dẫn. Không có bất đồng cần xử lý hoặc đáp án cần sửa sau lượt soát này.
+
 | Mã ca | Trạng thái | Trích dẫn | Lý do |
 |---|---|---|---|
 | O03 | `answered` | `["TK01:p4"]` | Trang 4 giải thích cách lấy trung vị từ một hoặc hai phần tử giữa của dãy đã sắp xếp. |

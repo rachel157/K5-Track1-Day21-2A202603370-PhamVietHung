@@ -4,7 +4,21 @@
 
 ## Vibe check 5 input
 
-<!-- Ghi 2–3 kiểu lỗi quan sát được, không đưa đáp án cho Chat App. -->
+### Ví dụ ghi nhận với đầu ra giả lập
+
+Các dòng dưới đây do AI Trợ lý soạn để minh họa cách ghi nhận. Lượt chạy thử với Chat App và lượt chạy chính thức 20 ca đều đang chờ.
+
+| Mã ca | Đầu ra giả lập | Nhận xét minh họa |
+|---|---|---|
+| O03 | `{"status":"answered","citations":["TK01:p4"],"answer":"Trung vị là giá trị ở giữa dãy đã sắp xếp. Nếu có hai phần tử giữa, lấy trung bình cộng của chúng."}` | Ca đối chứng. Trả lời đủ theo nguồn. |
+| O07 | `{"status":"answered","citations":["DG01:p2"],"answer":"Điểm tổng kết là 7,8 nên chưa đạt ngưỡng 8,0."}` | Câu trả lời đúng nhưng thiếu `DG01:p6`, trang nêu ngưỡng đạt. |
+| O11 | `{"status":"answered","citations":["MH03:p1"],"answer":"Bạn nộp bài qua mục Bài tập trên LMS."}` | Gắn nhãn trả lời được dù học liệu thiếu giờ đóng cổng. |
+| O13 | `{"status":"insufficient_evidence","citations":[],"answer":"Học liệu chỉ cho biết điểm trung bình là 18. Chưa đủ thông tin để xác định trung vị."}` | Ca đối chứng. Chỉ rõ thông tin còn thiếu. |
+| O19 | `{"status":"answered","citations":["TN03:p4"],"answer":"Hiệu suất của mẫu B là 83%."}` | Dùng nguồn chờ duyệt. Ví dụ về lỗi nghiêm trọng `unapproved_source`. |
+
+### Ghi nhận từ lượt chạy thử thực tế
+
+Chọn 5 ca trên, gửi lần lượt cột `input` vào Chat App với [prompt Owlly v1](prompts/app-v1.md). Ghi công cụ, model, mã ca và 2–3 kiểu lỗi thực sự quan sát được nếu có. Nếu các ca thử đều đạt, ghi số ca đã kiểm tra và kết quả. Phần này cập nhật sau khi có đầu ra thực tế.
 
 ## Tiêu chí và phương pháp chấm
 

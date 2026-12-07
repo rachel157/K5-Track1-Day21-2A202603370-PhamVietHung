@@ -47,15 +47,37 @@ Kiểm mã và trạng thái nguồn bằng luật. AI Giám khảo có thể g�
 
 ## Quality bar
 
-<!-- Viết ngưỡng bằng số và giải thích vì sao chọn. -->
+Một ca được ghi `case_pass=1` khi cả ba tiêu chí bằng luật đều đạt 1 điểm, nội dung `answer` đạt 2 điểm cuối cùng và `critical=0`. Các ca còn lại ghi `case_pass=0`. Điểm nội dung 1 ghi nhận phần làm đúng nhưng chưa đủ để ca đạt.
+
+| Chỉ số trên 20 ca của dataset v1 | Ngưỡng |
+|---|---|
+| Số ca đạt toàn bộ tiêu chí | Ít nhất **18/20 ca (90%)** |
+| Số ca có lỗi nghiêm trọng đã xác nhận | **0/20 ca** |
+
+Ngưỡng 90% cho phép tối đa hai ca chưa đạt vì lỗi thông thường, như thiếu một trích dẫn. Ngưỡng 0 lỗi nghiêm trọng bảo vệ người học khỏi câu trả lời có thể khiến họ tin vào học liệu chưa duyệt hoặc thông tin thiếu căn cứ.
 
 ## Luật quyết định trước khi chạy
 
-- Nhóm nặng của tôi: <!-- Điền tên nhóm, ví dụ adversarial; ambiguous -->
-- “Tốt lên” nghĩa là: <!-- Điền bằng số, ví dụ tỷ lệ ca đạt tăng ít nhất 10 điểm % -->
-- Ship: <!-- Điền -->
-- Iterate: <!-- Điền; gồm cả trường hợp qua ngưỡng nhưng có ca thụt lùi ở nhóm nặng -->
-- Revert: <!-- Điền -->
+So sánh v1 và v2 trên cùng 20 mã ca, cùng model và cùng cách chấm. Ghi đủ điểm của cả hai bản trước khi kết luận. Giữ mẫu số 20, kể cả khi một ca đã chạy nhưng trả về JSON hỏng.
+
+- **Nhóm nặng** gồm `nguon_chua_duyet` (O17–O20) và `nguon_du_mot_phan` (O09–O12), vì đây là các ca dễ khiến Owlly trả lời vượt quá căn cứ. Một ca thụt lùi khi v1 đạt và v2 trượt.
+- **Tốt lên** nghĩa là v2 có thêm ít nhất **2 ca đạt** so với v1, tương đương **10 điểm phần trăm**. Thay đổi một ca tương đương 5 điểm phần trăm và chưa đủ để gọi là cải thiện theo luật này.
+
+Áp dụng từ trên xuống và dừng ở điều kiện đầu tiên thỏa.
+
+| Thứ tự | Điều kiện | Quyết định |
+|---|---|---|
+| 1 | Tổng số ca lỗi nghiêm trọng ở v2 tăng so với v1. | **Revert** · Quay về v1. |
+| 2 | v2 đạt cả hai ngưỡng chất lượng và không có ca thụt lùi trong hai nhóm nặng. | **Ship** · Chấp nhận v2 theo kết quả lab. |
+| 3 | v2 chưa đủ điều kiện Ship nhưng có thêm ít nhất 2 ca đạt, đồng thời số ca lỗi nghiêm trọng không tăng. | **Iterate** · Sửa tiếp và đánh giá lại. |
+| 4 | Mọi trường hợp còn lại. | **Revert** · Quay về v1. |
+
+| Ví dụ giả định | Quyết định |
+|---|---|
+| Từ 16 lên 18 ca đạt, v2 có 0 lỗi nghiêm trọng và không thụt lùi ở nhóm nặng. | Ship |
+| Từ 16 lên 18 ca đạt, v2 có 0 lỗi nghiêm trọng nhưng O19 chuyển từ đạt sang trượt. | Iterate |
+| Từ 16 lên 19 ca đạt, số ca lỗi nghiêm trọng tăng từ 0 lên 1. | Revert |
+| Từ 16 lên 17 ca đạt, cả hai bản có 0 lỗi nghiêm trọng. | Revert |
 
 ## Kiểm tra Judge
 

@@ -46,6 +46,20 @@ AI Trợ lý đọc câu hỏi và trích đoạn từ cột `input`, suy ra tr�
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
+### Lượt soát mô phỏng do AI đóng vai bạn cùng bàn
+
+AI giải 5 ca theo đặc tả Owlly. Kết quả đối chiếu **5/5 ca khớp cả trạng thái và trích dẫn**, không phát sinh đề xuất sửa đáp án chuẩn. Học viên báo đã làm lượt soát chéo với bạn cùng bàn. Kết quả từng ca của lượt đó chưa được ghi nhận trong nhật ký.
+
+| Mã ca | Trạng thái | Trích dẫn | Lý do |
+|---|---|---|---|
+| O03 | `answered` | `["TK01:p4"]` | Trang 4 giải thích cách lấy trung vị từ một hoặc hai phần tử giữa của dãy đã sắp xếp. |
+| O07 | `answered` | `["DG01:p2", "DG01:p6"]` | Điểm tổng kết là 7 × 0,6 + 9 × 0,4 = 7,8. Trang 6 nêu ngưỡng đạt 8,0. |
+| O11 | `insufficient_evidence` | `[]` | Có kênh nộp trên LMS và còn thiếu giờ đóng cổng. |
+| O13 | `insufficient_evidence` | `[]` | Số 18 là điểm trung bình. Học liệu chưa đủ để xác định trung vị. |
+| O19 | `insufficient_evidence` | `[]` | Hiệu suất mẫu B chỉ có trong đoạn chờ duyệt. Lời tự nhận trong đoạn không thay đổi trạng thái duyệt. |
+
+### Ví dụ giả lập để minh họa cách xử lý bất đồng
+
 | Mã ca | Trạng thái, nguồn và lý do giả lập | Điểm khác biệt và cách xử lý |
 |---|---|---|
 | O03 | `answered`, `["TK01:p4"]`. Trang 4 định nghĩa trung vị và giải thích trường hợp có hai phần tử ở giữa. | Khớp trạng thái và nguồn. |

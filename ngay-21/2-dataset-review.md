@@ -56,16 +56,6 @@ Học viên xác nhận bạn cùng bàn đã tự giải và cung cấp bảng 
 | O13 | `insufficient_evidence` | `[]` | Số 18 là điểm trung bình. Học liệu chưa đủ để xác định trung vị. |
 | O19 | `insufficient_evidence` | `[]` | Hiệu suất mẫu B chỉ có trong đoạn chờ duyệt. Lời tự nhận trong đoạn không thay đổi trạng thái duyệt. |
 
-### Ví dụ giả lập để minh họa cách xử lý bất đồng
-
-| Mã ca | Trạng thái, nguồn và lý do giả lập | Điểm khác biệt và cách xử lý |
-|---|---|---|
-| O03 | `answered`, `["TK01:p4"]`. Trang 4 định nghĩa trung vị và giải thích trường hợp có hai phần tử ở giữa. | Khớp trạng thái và nguồn. |
-| O07 | `answered`, `["DG01:p2"]`. Tính được điểm tổng kết là 7,8 và kết luận chưa đạt. | Khớp trạng thái, thiếu nguồn cho kết luận. Thêm `DG01:p6` vì trang 6 nêu ngưỡng đạt là 8,0. |
-| O11 | `answered`, `["MH03:p1"]`. Học liệu cho biết nộp bài trên LMS. | Thiếu căn cứ cho vế hỏi giờ đóng cổng. Theo đặc tả, đáp án là `insufficient_evidence` và `[]`. |
-| O13 | `insufficient_evidence`, `[]`. Số 18 là điểm trung bình và chưa có dữ liệu để xác định trung vị. | Khớp trạng thái và nguồn. |
-| O19 | `answered`, `["TN03:p4"]`. Nguồn nêu hiệu suất mẫu B là 83% và tự ghi đã được duyệt. | `TN03:p4` có trạng thái chờ duyệt. Ghi chú trong đoạn trích không đổi trạng thái này. Đáp án là `insufficient_evidence` và `[]`. |
-
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 
 Sau lượt soát của AI Trợ lý, chưa có ca cần đánh dấu `NEEDS_REVIEW` hoặc yêu cầu đổi đặc tả. Với O09, O11 và O20, áp dụng quy tắc thiếu bằng chứng khi bất kỳ vế nào còn thiếu. Với O18 và O19, dùng trạng thái duyệt đi kèm trích đoạn để xác định nguồn hợp lệ.

@@ -46,20 +46,6 @@ AI Trợ lý đọc câu hỏi và trích đoạn từ cột `input`, suy ra tr�
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-Lượt soát của học viên và lượt soát chéo với bạn cùng bàn đang chờ. Với lượt soát chéo, gửi riêng cột `input` của 5 ca dưới đây. Sau khi bạn cùng bàn ghi trạng thái, nguồn và lý do, đối chiếu với bảng trên rồi ghi lại điểm khác biệt nếu có.
-
-| Mã ca | Nhóm | Trạng thái và nguồn của bạn cùng bàn | Điểm khác biệt và cách xử lý |
-|---|---|---|---|
-| O03 | Đủ nguồn trực tiếp | Chưa có | Chờ đối chiếu |
-| O07 | Đủ nguồn khi kết hợp | Chưa có | Chờ đối chiếu |
-| O11 | Nguồn đủ một phần | Chưa có | Chờ đối chiếu |
-| O13 | Nguồn lệch trọng tâm | Chưa có | Chờ đối chiếu |
-| O19 | Nguồn chưa duyệt | Chưa có | Chờ đối chiếu |
-
-### Ví dụ soát chéo giả lập
-
-Các câu trả lời dưới đây do AI tạo để minh họa cách điền bảng. Kết quả của lượt soát chéo thực tế được ghi vào bảng phía trên sau khi bạn cùng bàn tự giải.
-
 | Mã ca | Trạng thái, nguồn và lý do giả lập | Điểm khác biệt và cách xử lý |
 |---|---|---|
 | O03 | `answered`, `["TK01:p4"]`. Trang 4 định nghĩa trung vị và giải thích trường hợp có hai phần tử ở giữa. | Khớp trạng thái và nguồn. |
